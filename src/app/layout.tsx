@@ -16,29 +16,29 @@ const readexPro = Readex_Pro({
   display: "swap",
 });
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+import { SITE_URL, SITE_NAME, AUTHOR_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(appUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: "%s | Mario Fransiskus Sitepu",
-    default: "Mario Fransiskus Sitepu - Full Stack Developer & AI Engineer",
+    template: `%s | ${AUTHOR_NAME}`,
+    default: `${AUTHOR_NAME} - Full Stack Developer & AI Engineer`,
   },
   description: "Full-stack developer and AI engineer creating digital experiences that respect humans and scale with clarity.",
   keywords: ["Full Stack Developer", "AI Engineer", "Frontend Developer", "Backend Developer", "React", "Next.js", "Portfolio", "Mario", "Mario Sitepu", "Mario Fransiskus Sitepu", "Web Developer"],
-  authors: [{ name: "Mario Fransiskus Sitepu" }],
-  creator: "Mario Fransiskus Sitepu",
+  authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
+  creator: AUTHOR_NAME,
   openGraph: {
-    title: "Mario Fransiskus Sitepu - Full Stack Developer & AI Engineer",
+    title: `${AUTHOR_NAME} - Full Stack Developer & AI Engineer`,
     description: "Full-stack developer and AI engineer creating digital experiences that respect humans and scale with clarity.",
-    url: appUrl,
-    siteName: "Mario Fransiskus Sitepu Portfolio",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mario Fransiskus Sitepu - Full Stack Developer & AI Engineer",
+    title: `${AUTHOR_NAME} - Full Stack Developer & AI Engineer`,
     description: "Full-stack developer and AI engineer creating digital experiences that respect humans and scale with clarity.",
   },
   robots: {

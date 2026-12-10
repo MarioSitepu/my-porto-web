@@ -18,15 +18,10 @@ interface Project {
 export const HomeClient = ({ projects }: { projects: Project[] }) => {
     return (
         <div className="flex flex-col lg:flex-row min-h-screen w-full">
-            {/* LEFT CONTENT - Fixed - Project Slider */}
-            <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="w-full lg:w-1/2 h-[70vh] lg:fixed lg:top-0 lg:left-0 lg:h-screen p-0 lg:p-3 rounded-xl"
-            >
+            {/* LEFT CONTENT - Fixed - Project Slider (no opacity:0 gate to avoid delaying LCP) */}
+            <div className="w-full lg:w-1/2 h-[70vh] lg:fixed lg:top-0 lg:left-0 lg:h-screen p-0 lg:p-3 rounded-xl">
                 <SliderView projects={projects} />
-            </motion.div>
+            </div>
             {/* Spacer for fixed left content */}
             <div className="hidden lg:block lg:w-1/2" />
             {/* RIGHT CONTENT - Scrollable */}

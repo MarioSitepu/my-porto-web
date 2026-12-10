@@ -134,6 +134,7 @@ Please return a JSON object with the following fields:
     revalidatePath("/admin/projects");
     revalidatePath("/admin/projects/sync");
     revalidatePath("/projects");
+    revalidatePath("/sitemap.xml");
 }
 
 export async function removeProjectFromDB(githubId: number) {
@@ -146,4 +147,5 @@ export async function removeProjectFromDB(githubId: number) {
     revalidatePath("/admin/projects");
     revalidatePath("/admin/projects/sync");
     revalidatePath("/projects");
+    revalidatePath("/sitemap.xml");
 }

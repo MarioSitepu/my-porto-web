@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { SignOutButton } from "./components/sign-out-button"; // We will create this
+
+export const metadata: Metadata = {
+    title: "Admin Panel",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default async function AdminLayout({
     children,

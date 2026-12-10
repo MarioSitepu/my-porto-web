@@ -29,7 +29,7 @@ const ProfileCard = () => {
             {/* AVATAR with hover effect */}
             <div className="relative">
               <Avatar className="size-[60px] ring-2 ring-border/50 group-hover:ring-primary/50 transition-all duration-300">
-                <AvatarImage src={config.developer.avatar} alt="Avatar" />
+                <AvatarImage src={config.developer.avatar} alt={config.developer.name} />
                 <AvatarFallback>{config.developer.name.charAt(0)}</AvatarFallback>
               </Avatar>
             </div>

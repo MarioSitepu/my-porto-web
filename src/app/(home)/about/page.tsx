@@ -28,7 +28,7 @@ const AboutPage = () => {
             transition={{ delay: 0.2, duration: 0.5 }}
           >
             <Avatar className="size-32 md:size-40 ring-4 ring-border/50 hover:ring-primary/50 transition-all duration-300">
-              <AvatarImage src={config.developer.avatar} alt="Avatar" />
+              <AvatarImage src={config.developer.avatar} alt={config.developer.name} />
               <AvatarFallback className="text-4xl">
                 {config.developer.name.charAt(0)}
               </AvatarFallback>

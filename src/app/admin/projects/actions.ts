@@ -48,6 +48,7 @@ export async function createProject(formData: FormData) {
     revalidatePath("/");
     revalidatePath("/admin/projects");
     revalidatePath("/projects");
+    revalidatePath("/sitemap.xml");
     redirect("/admin/projects");
 }
 
@@ -81,6 +82,7 @@ export async function updateProject(id: string, formData: FormData) {
     revalidatePath("/");
     revalidatePath("/admin/projects");
     revalidatePath("/projects");
+    revalidatePath("/sitemap.xml");
     redirect("/admin/projects");
 }
 
@@ -93,6 +95,7 @@ export async function deleteProject(id: string) {
     revalidatePath("/");
     revalidatePath("/admin/projects");
     revalidatePath("/projects");
+    revalidatePath("/sitemap.xml");
 }
 
 

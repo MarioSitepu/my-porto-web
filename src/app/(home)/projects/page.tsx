@@ -7,12 +7,31 @@ import { getTranslations } from "@/locales/utils";
 import { AnimatedText } from "@/components/animated-text";
 
 import { Metadata } from "next";
+import { SITE_URL, SITE_NAME, AUTHOR_NAME, DEFAULT_OG_IMAGE } from "@/lib/site";
+
+const title = "Projects";
+const description =
+  "Explore the portfolio of web and AI engineering projects built by Mario Fransiskus Sitepu using Next.js, React, TypeScript, and Flutter.";
 
 export const metadata: Metadata = {
-  title: "Projects",
-  description: "Explore the portfolio of web and AI engineering projects built by Mario Fransiskus Sitepu using Next.js, React, TypeScript, and Flutter.",
+  title,
+  description,
   alternates: {
     canonical: "/projects",
+  },
+  openGraph: {
+    title: `${title} | ${AUTHOR_NAME}`,
+    description,
+    url: `${SITE_URL}/projects`,
+    siteName: SITE_NAME,
+    type: "website",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | ${AUTHOR_NAME}`,
+    description,
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -32,8 +51,53 @@ export default async function ProjectsPage() {
   const { t, language } = await getTranslations();
   const projects = await getProjectsList();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/projects#webpage`,
+        url: `${SITE_URL}/projects`,
+        name: `${title} | ${AUTHOR_NAME}`,
+        description,
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: projects.length,
+          itemListElement: projects.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "CreativeWork",
+              name: project.titleEn || project.title,
+              description: project.descriptionEn || project.description,
+              ...(project.technologies.length > 0
+                ? { keywords: project.technologies.join(", ") }
+                : {}),
+              ...(isValidLink(project.demo)
+                ? { url: project.demo }
+                : isValidLink(project.github)
+                  ? { url: project.github }
+                  : {}),
+            },
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: title, item: `${SITE_URL}/projects` },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="container mx-auto px-6 py-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
