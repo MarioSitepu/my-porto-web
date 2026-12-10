@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaGithub, FaExternalLinkAlt, FaArrowLeft } from "react-icons/fa";
 import { useLanguage } from "@/contexts/language-context";
+import { SafeMarkdown } from "@/components/safe-markdown";
 
 export interface ProjectDetailData {
   id: string;
@@ -166,7 +167,7 @@ export function ProjectDetailClient({
         </section>
       )}
 
-      {/* Detailed Content / README (plain text rendering to prevent XSS) */}
+      {/* Detailed Content / README (rendered safely as React elements without raw HTML) */}
       {project.content && project.content.trim().length > 0 && (
         <section
           className="mb-14 p-6 md:p-8 rounded-xl bg-card border border-border/50"
@@ -175,9 +176,7 @@ export function ProjectDetailClient({
           <h2 id="overview-heading" className="text-xl font-semibold mb-4">
             {language === "en" ? "Project Overview" : "Detail Project"}
           </h2>
-          <div className="text-muted-foreground leading-relaxed whitespace-pre-line break-words text-sm md:text-base">
-            {project.content.trim()}
-          </div>
+          <SafeMarkdown content={project.content.trim()} />
         </section>
       )}
 
