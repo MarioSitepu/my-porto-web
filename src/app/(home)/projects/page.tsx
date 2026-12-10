@@ -70,14 +70,10 @@ export default async function ProjectsPage() {
               "@type": "CreativeWork",
               name: project.titleEn || project.title,
               description: project.descriptionEn || project.description,
+              url: `${SITE_URL}/projects/${project.slug}`,
               ...(project.technologies.length > 0
                 ? { keywords: project.technologies.join(", ") }
                 : {}),
-              ...(isValidLink(project.demo)
-                ? { url: project.demo }
-                : isValidLink(project.github)
-                  ? { url: project.github }
-                  : {}),
             },
           })),
         },
@@ -174,7 +170,12 @@ export default async function ProjectsPage() {
 
                 <div className="p-6 flex flex-col flex-1">
                   <h2 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
-                    {language === "en" && project.titleEn ? project.titleEn : project.title}
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="hover:underline underline-offset-4"
+                    >
+                      {language === "en" && project.titleEn ? project.titleEn : project.title}
+                    </Link>
                   </h2>
                   <p className="text-sm text-muted-foreground mb-4 line-clamp-3 leading-relaxed">
                     {language === "en" && project.descriptionEn ? project.descriptionEn : project.description}
@@ -196,8 +197,8 @@ export default async function ProjectsPage() {
                     )}
                   </div>
 
-                  {hasAnyLink && (
-                    <div className="flex gap-4 pt-4 mt-2 border-t border-border/50">
+                  <div className="flex items-center justify-between gap-4 pt-4 mt-2 border-t border-border/50">
+                    <div className="flex gap-4">
                       {hasGithub && (
                         <Link
                           href={project.github}
@@ -205,7 +206,7 @@ export default async function ProjectsPage() {
                           rel="noopener noreferrer"
                           className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors duration-300 group/link"
                         >
-                          <FaGithub className="w-4 h-4 group-hover/link:scale-110 transition-transform duration-300" />
+                          <FaGithub className="w-4 h-4 group-hover/link:scale-110 transition-transform duration-300" aria-hidden="true" />
                           <AnimatedText>
                             <span>{t.projects.code}</span>
                           </AnimatedText>
@@ -218,14 +219,20 @@ export default async function ProjectsPage() {
                           rel="noopener noreferrer"
                           className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors duration-300 group/link"
                         >
-                          <FaExternalLinkAlt className="w-4 h-4 group-hover/link:scale-110 transition-transform duration-300" />
+                          <FaExternalLinkAlt className="w-4 h-4 group-hover/link:scale-110 transition-transform duration-300" aria-hidden="true" />
                           <AnimatedText>
                             <span>{t.projects.demo}</span>
                           </AnimatedText>
                         </Link>
                       )}
                     </div>
-                  )}
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors duration-300 ml-auto"
+                    >
+                      {language === "en" ? "Details →" : "Detail →"}
+                    </Link>
+                  </div>
                 </div>
               </motion.div>
             );
