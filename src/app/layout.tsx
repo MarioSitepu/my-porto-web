@@ -13,6 +13,7 @@ import { Readex_Pro } from "next/font/google";
 
 const readexPro = Readex_Pro({
   subsets: ["latin"],
+  display: "swap",
 });
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
@@ -20,34 +21,25 @@ const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
-    template: "%s - Developer Portfolio",
-    default: "Mario - Full Stack Developer",
+    template: "%s | Mario Fransiskus Sitepu",
+    default: "Mario Fransiskus Sitepu - Full Stack Developer & AI Engineer",
   },
-  description: "Full-stack developer creating digital experiences that respect humans and scale with clarity.",
-  keywords: ["Full Stack Developer", "Frontend Developer", "Backend Developer", "React", "Next.js", "Portfolio", "Mario", "Mario Sitepu", "Mario Fransiskus Sitepu", "Web Developer"],
-  authors: [{ name: "Mario" }],
-  creator: "Mario",
+  description: "Full-stack developer and AI engineer creating digital experiences that respect humans and scale with clarity.",
+  keywords: ["Full Stack Developer", "AI Engineer", "Frontend Developer", "Backend Developer", "React", "Next.js", "Portfolio", "Mario", "Mario Sitepu", "Mario Fransiskus Sitepu", "Web Developer"],
+  authors: [{ name: "Mario Fransiskus Sitepu" }],
+  creator: "Mario Fransiskus Sitepu",
   openGraph: {
-    title: "Mario - Full Stack Developer",
-    description: "Full-stack developer creating digital experiences that respect humans and scale with clarity.",
+    title: "Mario Fransiskus Sitepu - Full Stack Developer & AI Engineer",
+    description: "Full-stack developer and AI engineer creating digital experiences that respect humans and scale with clarity.",
     url: appUrl,
-    siteName: "Mario Portfolio",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Mario - Full Stack Developer",
-      },
-    ],
+    siteName: "Mario Fransiskus Sitepu Portfolio",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mario - Full Stack Developer",
-    description: "Full-stack developer creating digital experiences that respect humans and scale with clarity.",
-    images: ["/og-image.jpg"],
+    title: "Mario Fransiskus Sitepu - Full Stack Developer & AI Engineer",
+    description: "Full-stack developer and AI engineer creating digital experiences that respect humans and scale with clarity.",
   },
   robots: {
     index: true,
@@ -59,9 +51,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  alternates: {
-    canonical: appUrl,
   },
 };
 

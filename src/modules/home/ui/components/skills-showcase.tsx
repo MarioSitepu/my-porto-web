@@ -24,7 +24,7 @@ import {
   SiVuedotjs,
 } from "react-icons/si";
 
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+const iconMap: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
   react: SiReact,
   nextjs: SiNextdotjs,
   nodejs: SiNodedotjs,
@@ -51,7 +51,7 @@ export const SkillsShowcase = () => {
 
   return (
     <div className="p-5 lg:p-6 bg-muted rounded-xl">
-      <motion.h3
+      <motion.h2
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
@@ -59,7 +59,7 @@ export const SkillsShowcase = () => {
         key={t.home.skillsTitle}
       >
         <AnimatedText>{t.home.skillsTitle}</AnimatedText>
-      </motion.h3>
+      </motion.h2>
       
       {/* Enhanced Skills Cards Grid with better animations */}
       <div className="grid grid-cols-2 gap-3 lg:gap-4">
@@ -89,7 +89,12 @@ export const SkillsShowcase = () => {
                   whileHover={{ rotate: [0, -10, 10, -10, 0] }}
                   transition={{ duration: 0.5 }}
                 >
-                  <IconComponent className="w-full h-full text-foreground/80 group-hover:text-primary transition-all duration-300 group-hover:scale-110" />
+                  <IconComponent
+                    aria-hidden="true"
+                    role="presentation"
+                    focusable="false"
+                    className="w-full h-full text-foreground/80 group-hover:text-primary transition-all duration-300 group-hover:scale-110"
+                  />
                 </motion.div>
                 
                 {/* Subtle glow effect */}
@@ -98,13 +103,13 @@ export const SkillsShowcase = () => {
 
               {/* Skill Name with smooth reveal */}
               <div className="absolute bottom-0 left-0 right-0 p-4 lg:p-5 z-10 bg-gradient-to-t from-card via-card/95 to-transparent">
-                <motion.h4
+                <motion.h3
                   initial={{ opacity: 0, y: 10 }}
                   whileHover={{ opacity: 1, y: 0 }}
                   className="text-xs lg:text-sm font-semibold text-center text-foreground/60 group-hover:text-primary transition-all duration-300"
                 >
                   {skill.name}
-                </motion.h4>
+                </motion.h3>
               </div>
             </motion.div>
           );

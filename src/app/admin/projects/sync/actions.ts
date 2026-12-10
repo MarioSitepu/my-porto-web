@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 const GITHUB_API_URL = "https://api.github.com";
 
@@ -129,6 +129,8 @@ Please return a JSON object with the following fields:
         },
     });
 
+    revalidateTag("projects");
+    revalidatePath("/");
     revalidatePath("/admin/projects");
     revalidatePath("/admin/projects/sync");
     revalidatePath("/projects");
@@ -139,6 +141,8 @@ export async function removeProjectFromDB(githubId: number) {
         where: { githubId },
     });
 
+    revalidateTag("projects");
+    revalidatePath("/");
     revalidatePath("/admin/projects");
     revalidatePath("/admin/projects/sync");
     revalidatePath("/projects");

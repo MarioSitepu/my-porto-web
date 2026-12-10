@@ -109,18 +109,24 @@ const Carousel = ({
       </div>
 
       {/* Enhanced Dots with better styling */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2.5 bg-black/20 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full z-20">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-wrap items-center justify-center max-w-[92%] bg-black/20 backdrop-blur-md border border-white/10 px-2 py-1 rounded-full z-20">
         {scrollSnaps.map((_, index) => (
           <button
             key={index}
-            className={`rounded-full transition-all duration-300 hover:scale-125 ${
-              index === selectedIndex
-                ? "w-2.5 h-2.5 bg-white shadow-lg"
-                : "w-2 h-2 bg-white/50 hover:bg-white/70"
-            }`}
+            type="button"
+            className="w-6 h-6 flex items-center justify-center shrink-0 rounded-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             aria-label={`Slide ${index + 1}`}
+            aria-current={index === selectedIndex ? "true" : undefined}
             onClick={() => scrollTo(index)}
-          />
+          >
+            <span
+              className={`block rounded-full transition-all duration-300 group-hover:scale-125 ${
+                index === selectedIndex
+                  ? "w-2.5 h-2.5 bg-white shadow-lg"
+                  : "w-2 h-2 bg-white/50 group-hover:bg-white/70"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>

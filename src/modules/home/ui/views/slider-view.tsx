@@ -47,8 +47,9 @@ export const SliderView = ({ projects }: { projects: Project[] }) => {
                 src={project.image || "/projects/project-1.webp"}
                 alt={project.title}
                 fill
-                sizes="75vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 priority={shouldPreload}
+                fetchPriority={shouldPreload ? "high" : "auto"}
                 className="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-[6000ms] ease-out"
               />
             </motion.div>
@@ -64,14 +65,14 @@ export const SliderView = ({ projects }: { projects: Project[] }) => {
               transition={{ delay: 0.3, duration: 0.6 }}
               className="absolute bottom-0 left-0 right-0 p-6 lg:p-8 text-white z-10"
             >
-              <motion.h3
+              <motion.h2
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4, duration: 0.5 }}
                 className="text-2xl lg:text-3xl font-bold mb-3 group-hover:text-white transition-colors"
               >
                 {language === "en" && project.titleEn ? project.titleEn : project.title}
-              </motion.h3>
+              </motion.h2>
               <motion.p
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}

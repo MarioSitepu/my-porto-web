@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     reactCompiler: true,
+    optimizePackageImports: [
+      "react-icons",
+      "lucide-react",
+      "@tabler/icons-react",
+      "motion",
+      "date-fns",
+    ],
   },
   images: {
     remotePatterns: [
@@ -34,6 +41,31 @@ const nextConfig: NextConfig = {
         hostname: "i.pinimg.com",
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ];
   },
 };
 

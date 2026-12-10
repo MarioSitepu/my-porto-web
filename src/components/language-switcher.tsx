@@ -32,12 +32,13 @@ export function LanguageSwitcher() {
 
   return (
     <DropdownMenu onOpenChange={setIsOpen}>
-      <DropdownMenuTrigger asChild>
-        <motion.div
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-          transition={{ type: "spring", stiffness: 400, damping: 17 }}
-        >
+      <motion.div
+        className="inline-flex"
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ type: "spring", stiffness: 400, damping: 17 }}
+      >
+        <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
             size="icon"
@@ -66,8 +67,8 @@ export function LanguageSwitcher() {
 
             <span className="sr-only">Switch language</span>
           </Button>
-        </motion.div>
-      </DropdownMenuTrigger>
+        </DropdownMenuTrigger>
+      </motion.div>
       <DropdownMenuContent
         align="end"
         className="min-w-[150px] overflow-hidden"

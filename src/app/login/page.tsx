@@ -39,16 +39,22 @@ export default function LoginPage() {
                 </div>
 
                 {error && (
-                    <div className="p-3 bg-red-500/10 border border-red-500/50 rounded-lg text-red-500 text-sm font-medium text-center">
+                    <div
+                        role="alert"
+                        className="p-3 bg-red-500/10 border border-red-500/50 rounded-lg text-red-500 text-sm font-medium text-center"
+                    >
                         {error}
                     </div>
                 )}
 
                 <div className="space-y-4">
                     <div className="space-y-2">
-                        <label className="text-sm font-medium">Username</label>
+                        <label htmlFor="username" className="text-sm font-medium">Username</label>
                         <input
+                            id="username"
+                            name="username"
                             type="text"
+                            autoComplete="username"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             className="w-full px-4 py-2 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
@@ -56,9 +62,12 @@ export default function LoginPage() {
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-sm font-medium">Password</label>
+                        <label htmlFor="password" className="text-sm font-medium">Password</label>
                         <input
+                            id="password"
+                            name="password"
                             type="password"
+                            autoComplete="current-password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             className="w-full px-4 py-2 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"

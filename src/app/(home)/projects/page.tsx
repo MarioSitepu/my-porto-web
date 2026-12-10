@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { getProjectsList } from "@/lib/projects";
 import Image from "next/image";
 import Link from "next/link";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
@@ -10,7 +10,10 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Explore my portfolio of web development projects, showcasing my skills in Next.js, React, and Full-Stack development.",
+  description: "Explore the portfolio of web and AI engineering projects built by Mario Fransiskus Sitepu using Next.js, React, TypeScript, and Flutter.",
+  alternates: {
+    canonical: "/projects",
+  },
 };
 
 const isValidLink = (url?: string | null): boolean => {
@@ -27,9 +30,7 @@ const isValidLink = (url?: string | null): boolean => {
 
 export default async function ProjectsPage() {
   const { t, language } = await getTranslations();
-  const projects = await prisma.project.findMany({
-    orderBy: { order: "asc" },
-  });
+  const projects = await getProjectsList();
 
   return (
     <div className="container mx-auto px-6 py-24">
@@ -59,7 +60,7 @@ export default async function ProjectsPage() {
                 key={project.id}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
+                transition={{ delay: Math.min(index * 0.05, 0.3), duration: 0.4 }}
                 whileHover={{ y: -8 }}
                 className="group relative overflow-hidden rounded-xl bg-card border border-border/50 hover:border-border hover:shadow-xl transition-all duration-300 flex flex-col h-full"
               >
@@ -68,6 +69,7 @@ export default async function ProjectsPage() {
                     src={project.image || "/projects/project-1.webp"}
                     alt={project.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -83,8 +85,9 @@ export default async function ProjectsPage() {
                           whileTap={{ scale: 0.95 }}
                           className="w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300"
                           title="GitHub Repository"
+                          aria-label={`View ${project.title} on GitHub`}
                         >
-                          <FaGithub className="w-5 h-5" />
+                          <FaGithub className="w-5 h-5" aria-hidden="true" />
                         </motion.a>
                       )}
                       {hasDemo && (
@@ -96,8 +99,9 @@ export default async function ProjectsPage() {
                           whileTap={{ scale: 0.95 }}
                           className="w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all duration-300"
                           title="Live Demo"
+                          aria-label={`Open ${project.title} live demo`}
                         >
-                          <FaExternalLinkAlt className="w-5 h-5" />
+                          <FaExternalLinkAlt className="w-5 h-5" aria-hidden="true" />
                         </motion.a>
                       )}
                     </div>
@@ -105,24 +109,21 @@ export default async function ProjectsPage() {
                 </div>
 
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
+                  <h2 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
                     {language === "en" && project.titleEn ? project.titleEn : project.title}
-                  </h3>
+                  </h2>
                   <p className="text-sm text-muted-foreground mb-4 line-clamp-3 leading-relaxed">
                     {language === "en" && project.descriptionEn ? project.descriptionEn : project.description}
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-4 mt-auto">
                     {project.technologies.slice(0, 3).map((tech: string, idx: number) => (
-                      <motion.span
+                      <span
                         key={idx}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: index * 0.1 + idx * 0.05 }}
                         className="text-xs px-2.5 py-1 bg-muted border border-border/50 rounded-md text-foreground/70 group-hover:border-border group-hover:text-foreground transition-all duration-300"
                       >
                         {tech}
-                      </motion.span>
+                      </span>
                     ))}
                     {project.technologies.length > 3 && (
                       <span className="text-xs px-2.5 py-1 bg-muted border border-border/50 rounded-md text-foreground/70">

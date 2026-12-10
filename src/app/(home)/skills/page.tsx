@@ -24,7 +24,7 @@ import {
   SiVuedotjs,
 } from "react-icons/si";
 
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+const iconMap: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
   react: SiReact,
   nextjs: SiNextdotjs,
   nodejs: SiNodedotjs,
@@ -86,7 +86,12 @@ const SkillsPage = () => {
                     whileHover={{ rotate: [0, -10, 10, -10, 0] }}
                     transition={{ duration: 0.5 }}
                   >
-                    <IconComponent className="w-full h-full text-foreground/80 group-hover:text-primary group-hover:scale-110 transition-all duration-300" />
+                    <IconComponent
+                      aria-hidden="true"
+                      role="presentation"
+                      focusable="false"
+                      className="w-full h-full text-foreground/80 group-hover:text-primary group-hover:scale-110 transition-all duration-300"
+                    />
                   </motion.div>
                   
                   {/* Subtle glow effect */}
@@ -98,9 +103,9 @@ const SkillsPage = () => {
 
                 {/* Skill Name with better styling */}
                 <div className="p-4 bg-card">
-                  <h3 className="text-base font-semibold text-center group-hover:text-primary transition-colors duration-300">
+                  <h2 className="text-base font-semibold text-center group-hover:text-primary transition-colors duration-300">
                     {skill.name}
-                  </h3>
+                  </h2>
                 </div>
               </motion.div>
             );

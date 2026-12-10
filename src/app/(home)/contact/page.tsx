@@ -80,21 +80,26 @@ const ContactPage = () => {
           <p className="text-muted-foreground mb-6 leading-relaxed">
             <AnimatedText delay={0.05}>{t.contact.letsWorkDescription}</AnimatedText>
           </p>
-          <motion.a
-            href={`mailto:${config.social.email}?subject=Contact%20from%20Portfolio`}
-            target="_blank"
-            rel="noopener noreferrer"
+          <motion.div
+            className="inline-block"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
             <Button
+              asChild
               size="lg"
               className="bg-primary text-white dark:text-black hover:opacity-90 transition-opacity shadow-lg hover:shadow-xl"
             >
-              <HiMail className="w-5 h-5 mr-2" />
-              <AnimatedText>{t.contact.contactMeButton}</AnimatedText>
+              <a
+                href={`mailto:${config.social.email}?subject=Contact%20from%20Portfolio`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <HiMail className="w-5 h-5 mr-2" aria-hidden="true" />
+                <AnimatedText>{t.contact.contactMeButton}</AnimatedText>
+              </a>
             </Button>
-          </motion.a>
+          </motion.div>
         </motion.div>
       </div>
     </div>

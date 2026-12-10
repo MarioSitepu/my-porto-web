@@ -1,16 +1,21 @@
-import { prisma } from "@/lib/prisma";
+import { getHomeProjects } from "@/lib/projects";
 import { HomeClient } from "./home-client";
 import { Metadata } from "next";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
-  title: "Mario - Full Stack Developer",
-  description: "Welcome to my digital portfolio. I'm a full-stack developer specializing in modern web technologies.",
+  title: {
+    absolute: "Mario Fransiskus Sitepu - Full Stack Developer & AI Engineer",
+  },
+  description: "Welcome to the portfolio of Mario Fransiskus Sitepu, a Full Stack Developer and AI Engineer building scalable web and AI applications.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default async function HomePage() {
-  const projects = await prisma.project.findMany({
-    orderBy: { order: "asc" },
-  });
+  const projects = await getHomeProjects();
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
@@ -21,8 +26,8 @@ export default async function HomePage() {
         "@type": "WebSite",
         "@id": `${appUrl}/#website`,
         url: appUrl,
-        name: "Mario Portfolio",
-        description: "Full-stack developer creating digital experiences that respect humans and scale with clarity.",
+        name: "Mario Fransiskus Sitepu Portfolio",
+        description: "Full-stack developer and AI engineer creating digital experiences that respect humans and scale with clarity.",
         publisher: {
           "@id": `${appUrl}/#person`,
         },
@@ -31,15 +36,15 @@ export default async function HomePage() {
       {
         "@type": "Person",
         "@id": `${appUrl}/#person`,
-        name: "Mario",
+        name: "Mario Fransiskus Sitepu",
         url: appUrl,
-        image: `${appUrl}/og-image.jpg`,
+        image: `${appUrl}/imgpp.jpg`,
         sameAs: [
-          "https://github.com/mariositepu",
-          "https://twitter.com/mariositepu",
-          "https://linkedin.com/in/mariositepu",
+          "https://github.com/MarioSitepu",
+          "https://www.linkedin.com/in/mariofransiskussitepu",
+          "https://instagram.com/mario_stp_",
         ],
-        jobTitle: "Full Stack Developer",
+        jobTitle: "Full Stack Developer & AI Engineer",
         worksFor: {
           "@type": "Organization",
           name: "Freelance",
