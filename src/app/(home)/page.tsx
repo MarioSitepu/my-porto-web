@@ -14,8 +14,20 @@ export const metadata: Metadata = {
   },
 };
 
+const MAX_CAROUSEL_PROJECTS = 10;
+
+function pickRandomProjects<T>(items: T[], count: number): T[] {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled.slice(0, count);
+}
+
 export default async function HomePage() {
-  const projects = await getHomeProjects();
+  const allProjects = await getHomeProjects();
+  const projects = pickRandomProjects(allProjects, MAX_CAROUSEL_PROJECTS);
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
