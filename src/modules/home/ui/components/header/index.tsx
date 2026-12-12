@@ -6,7 +6,7 @@ import Navbar from "./navbar";
 
 const Header = () => {
   return (
-    <header className="fixed top-3 left-3 z-50 bg-background rounded-br-[18px]">
+    <header className="fixed top-3 left-3 z-50 bg-background rounded-br-[18px] print:hidden">
       <div className="relative">
         <Navbar />
         {/* MOBILE TOP BAR  */}

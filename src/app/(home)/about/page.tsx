@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { config } from "@/config";
+import { resumeData } from "@/data/resume";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { HiMail } from "react-icons/hi";
@@ -115,6 +117,48 @@ const AboutPage = () => {
           <p className="text-muted-foreground leading-relaxed">
             <AnimatedText delay={0.1}>{t.about.description2}</AnimatedText>
           </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.5 }}
+          className="mt-8 bg-card border border-border/50 hover:border-border rounded-xl p-8 hover:shadow-lg transition-all duration-300"
+        >
+          <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
+            <h2 className="text-2xl font-semibold">
+              {language === "en" ? "Recent Experience" : "Pengalaman Terbaru"}
+            </h2>
+            <Link
+              href="/resume"
+              className="text-sm font-medium text-primary hover:underline underline-offset-4"
+            >
+              {language === "en" ? "View Full Resume →" : "Lihat Resume Lengkap →"}
+            </Link>
+          </div>
+          <div className="space-y-5">
+            {resumeData.experiences.slice(0, 3).map((exp, idx) => (
+              <div
+                key={idx}
+                className="pb-5 last:pb-0 border-b last:border-b-0 border-border/50"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                  <h3 className="font-semibold text-foreground">
+                    {language === "en" ? exp.roleEn : exp.roleId} —{" "}
+                    <span className="text-muted-foreground font-normal">
+                      {exp.organization}
+                    </span>
+                  </h3>
+                  <span className="text-xs text-muted-foreground">
+                    {language === "en" ? exp.periodEn : exp.periodId}
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+                  {language === "en" ? exp.highlightsEn[0] : exp.highlightsId[0]}
+                </p>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </div>

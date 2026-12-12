@@ -5,6 +5,7 @@ export const en = {
     about: "About",
     projects: "Projects",
     skills: "Skills",
+    resume: "Resume",
     contact: "Contact",
   },
   // Home Page

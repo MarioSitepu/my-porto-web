@@ -5,6 +5,7 @@ export const id = {
     about: "Tentang",
     projects: "Proyek",
     skills: "Keahlian",
+    resume: "Resume",
     contact: "Kontak",
   },
   // Home Page

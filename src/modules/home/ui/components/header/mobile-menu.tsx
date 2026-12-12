@@ -29,6 +29,7 @@ export default function MobileMenu({ isOpen, onClose }: Props) {
     { label: t.nav.about, href: "/about" },
     { label: t.nav.projects, href: "/projects" },
     { label: t.nav.skills, href: "/skills" },
+    { label: t.nav.resume, href: "/resume" },
     { label: t.nav.contact, href: "/contact" },
   ];
 
@@ -77,7 +78,7 @@ export default function MobileMenu({ isOpen, onClose }: Props) {
                 <Avatar className="size-[60px]">
                   <AvatarImage
                     src={config.developer.avatar}
-                    alt="Avatar"
+                    alt={config.developer.name}
                   />
                   <AvatarFallback>{config.developer.name.charAt(0)}</AvatarFallback>
                 </Avatar>

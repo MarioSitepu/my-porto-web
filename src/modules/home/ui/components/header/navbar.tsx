@@ -18,6 +18,7 @@ const Navbar = () => {
           <FlipLink href="/about">{t.nav.about}</FlipLink>
           <FlipLink href="/projects">{t.nav.projects}</FlipLink>
           <FlipLink href="/skills">{t.nav.skills}</FlipLink>
+          <FlipLink href="/resume">{t.nav.resume}</FlipLink>
           <FlipLink href="/contact">{t.nav.contact}</FlipLink>
         </div>
         <div className="flex items-center gap-2">
